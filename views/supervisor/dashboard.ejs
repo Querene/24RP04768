@@ -1,0 +1,5 @@
+<%- include('../partials/header', {title:'Supervisor Dashboard'}) %>
+<h1>Welcome, <%= currentUser.name %></h1><p class="muted">Projects assigned to you.</p>
+<% if (!projects.length) { %><div class="empty"><h2>No assigned projects yet</h2><p>When the administrator assigns a student project to you, it will appear here.</p></div><% } else { %>
+<div class="table-wrap"><table><thead><tr><th>Project</th><th>Student</th><th>Registration No.</th><th>Status</th><th>Action</th></tr></thead><tbody><% projects.forEach(p => { %><tr><td><%= p.project_name %></td><td><%= p.student_first %> <%= p.student_last %></td><td><%= p.reg_number %></td><td><span class="status <%= p.status.toLowerCase() %>"><%= p.status %></span></td><td><a class="btn small-btn" href="/supervisor/projects/<%= p.project_id %>">Open Project</a></td></tr><% }) %></tbody></table></div><% } %>
+<%- include('../partials/footer') %>

@@ -1,0 +1,10 @@
+<%- include('../partials/header', {title:'Manage Projects'}) %>
+<h1>Manage Projects</h1>
+<% if (!projects.length) { %><div class="empty">No project proposals have been submitted yet.</div><% } %>
+<% projects.forEach(p => { %><article class="card project-admin">
+<div class="page-heading"><div><h3><%= p.project_name %></h3><p class="small">Student: <%= p.first_name %> <%= p.last_name %> (<%= p.reg_number %>)</p></div><span class="status <%= p.status.toLowerCase() %>"><%= p.status %></span></div>
+<h4>Problem</h4><p><%= p.project_problems %></p><h4>Proposed solution</h4><p><%= p.project_solutions %></p><% if (p.project_abstract) { %><h4>Abstract</h4><p><%= p.project_abstract %></p><% } %>
+<form method="POST" action="/admin/projects/<%= p.project_id %>/status" class="inline-form"><select name="status"><% ['Pending','Approved','Rejected','Completed'].forEach(s => { %><option value="<%= s %>" <%= p.status===s?'selected':'' %>><%= s %></option><% }) %></select><input name="approval_comment" placeholder="Comment (optional)" value="<%= p.approval_comment || '' %>"><button class="btn small-btn">Update Status</button></form>
+<form method="POST" action="/admin/projects/<%= p.project_id %>/assign" class="inline-form"><select name="supervisor_id"><option value="">Unassign supervisor</option><% supervisors.forEach(s => { %><option value="<%= s.supervisor_id %>" <%= p.supervisor_id===s.supervisor_id?'selected':'' %>><%= s.first_name %> <%= s.last_name %></option><% }) %></select><button class="btn secondary small-btn">Assign Supervisor</button></form>
+</article><% }) %>
+<%- include('../partials/footer') %>

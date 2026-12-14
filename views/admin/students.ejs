@@ -1,0 +1,6 @@
+<%- include('../partials/header', {title:'Students'}) %>
+<h1>Registered Students</h1>
+<div class="table-wrap"><table><thead><tr><th>Reg Number</th><th>Name</th><th>Email</th><th>Phone</th><th>Option</th></tr></thead><tbody>
+<% students.forEach(s => { %><tr><td><%= s.reg_number %></td><td><%= s.first_name %> <%= s.last_name %></td><td><%= s.email %></td><td><%= s.phone %></td><td><%= s.option_name || 'Not assigned' %></td></tr><% }) %>
+</tbody></table></div>
+<%- include('../partials/footer') %>

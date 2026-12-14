@@ -1,0 +1,10 @@
+<%- include('../partials/header', {title:'Edit Project'}) %>
+<section class="form-card"><h1>Edit Project Proposal</h1>
+<form method="POST" action="/student/projects/<%= project.project_id %>/edit">
+<label>Project Name<input name="project_name" value="<%= project.project_name %>" required></label>
+<label>Problem Statement<textarea name="project_problems" rows="5" required><%= project.project_problems %></textarea></label>
+<label>Proposed Solution<textarea name="project_solutions" rows="5" required><%= project.project_solutions %></textarea></label>
+<label>Abstract<textarea name="project_abstract" rows="4"><%= project.project_abstract || '' %></textarea></label>
+<button class="btn">Save Changes</button><a class="btn secondary" href="/student/projects/my-projects">Cancel</a>
+</form></section>
+<%- include('../partials/footer') %>

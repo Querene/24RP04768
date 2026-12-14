@@ -1,0 +1,10 @@
+<%- include('../partials/header', {title:'Admin Dashboard'}) %>
+<h1>Administrator Dashboard</h1><p class="muted">Manage FYP submissions and resources.</p>
+<div class="grid four">
+<div class="stat"><span>Students</span><strong><%= students %></strong></div>
+<div class="stat"><span>Projects</span><strong><%= projects %></strong></div>
+<div class="stat"><span>Pending Review</span><strong><%= pending %></strong></div>
+<div class="stat"><span>Supervisors</span><strong><%= supervisors %></strong></div>
+</div>
+<div class="grid three"><a class="card link-card" href="/admin/projects"><h3>Manage Projects</h3><p>Review, approve and assign supervisors.</p></a><a class="card link-card" href="/admin/students"><h3>Students</h3><p>View registered students.</p></a><a class="card link-card" href="/admin/supervisors"><h3>Supervisors</h3><p>Add and manage supervisors.</p></a></div>
+<%- include('../partials/footer') %>

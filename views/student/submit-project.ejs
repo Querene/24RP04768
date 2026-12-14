@@ -1,0 +1,11 @@
+<%- include('../partials/header', {title:'Submit Project'}) %>
+<section class="form-card"><h1>Submit a Project Proposal</h1>
+<form method="POST" action="/student/projects/submit">
+<label>Project Name<input name="project_name" maxlength="200" required></label>
+<label>Academic Option<select name="option_code"><option value="">Use my registered option</option><% options.forEach(o => { %><option value="<%= o.option_code %>"><%= o.option_name %></option><% }) %></select></label>
+<label>Problem Statement<textarea name="project_problems" rows="5" required></textarea></label>
+<label>Proposed Solution<textarea name="project_solutions" rows="5" required></textarea></label>
+<label>Abstract (optional)<textarea name="project_abstract" rows="4"></textarea></label>
+<button class="btn" type="submit">Submit Proposal</button><a class="btn secondary" href="/student/dashboard">Cancel</a>
+</form></section>
+<%- include('../partials/footer') %>

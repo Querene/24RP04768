@@ -1,0 +1,7 @@
+<%- include('../partials/header', {title:'Supervisors'}) %>
+<h1>Manage Supervisors</h1>
+<section class="form-card"><h2>Add Supervisor</h2><form method="POST" action="/admin/supervisors" class="form-grid">
+<label>First Name<input name="first_name" required></label><label>Last Name<input name="last_name" required></label><label>Email<input type="email" name="email" required></label><label>Phone<input name="phone"></label><label>Temporary Password<input type="password" name="password" minlength="8" required></label><button class="btn">Add Supervisor</button>
+</form></section>
+<div class="table-wrap"><table><thead><tr><th>Name</th><th>Email</th><th>Phone</th><th>Login</th></tr></thead><tbody><% supervisors.forEach(s => { %><tr><td><%= s.first_name %> <%= s.last_name %></td><td><%= s.email %></td><td><%= s.phone || '—' %></td><td><%= s.password_hash ? 'Enabled' : 'Not set' %></td></tr><% }) %></tbody></table></div>
+<%- include('../partials/footer') %>

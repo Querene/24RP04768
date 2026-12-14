@@ -1,0 +1,8 @@
+<%- include('../partials/header', {title:'Student Login'}) %>
+<section class="form-card narrow"><h1>Student Login</h1>
+<form method="POST" action="/login">
+<label>Registration Number<input name="reg_number" required></label>
+<label>Password<input type="password" name="password" required></label>
+<button class="btn full" type="submit">Login</button>
+</form><p>New student? <a href="/register">Create an account</a></p></section>
+<%- include('../partials/footer') %>

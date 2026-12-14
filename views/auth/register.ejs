@@ -1,0 +1,15 @@
+<%- include('../partials/header', {title:'Student Registration'}) %>
+<section class="form-card"><h1>Student Registration</h1>
+<form method="POST" action="/register" class="form-grid">
+<label>Registration Number<input name="reg_number" required></label>
+<label>First Name<input name="first_name" required></label>
+<label>Last Name<input name="last_name" required></label>
+<label>Gender<select name="gender" required><option value="">Select gender</option><option>Male</option><option>Female</option><option>Other</option></select></label>
+<label>Email<input type="email" name="email" required></label>
+<label>Phone Number<input name="phone" required></label>
+<label>Academic Option<select name="option_code"><option value="">Select option (optional)</option><option value="IT">Information Technology</option></select></label>
+<label>Password<input type="password" name="password" minlength="6" required></label>
+<label>Confirm Password<input type="password" name="confirm_password" required></label>
+<button class="btn full" type="submit">Create Student Account</button>
+</form><p>Already registered? <a href="/login">Log in</a></p></section>
+<%- include('../partials/footer') %>

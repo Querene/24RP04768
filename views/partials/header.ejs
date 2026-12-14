@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title><%= title || 'FYP Portal' %> | RP Musanze College</title>
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="/">RP MUSANZE <span>FYP PORTAL</span></a>
+  <nav>
+    <% if (currentUser) { %>
+      <% if (currentUser.role === 'student') { %>
+        <a href="/student/dashboard">Dashboard</a><a href="/student/projects/my-projects">My Projects</a><a href="/student/projects/search">Search</a>
+      <% } else if (currentUser.role === 'supervisor') { %>
+        <a href="/supervisor/dashboard">Supervisor Dashboard</a>
+      <% } else { %>
+        <a href="/admin/dashboard">Dashboard</a><a href="/admin/projects">Projects</a><a href="/admin/students">Students</a><a href="/admin/supervisors">Supervisors</a>
+      <% } %>
+      <form class="inline" action="/logout" method="POST"><button class="nav-button">Logout</button></form>
+    <% } else { %>
+      <a href="/login">Student Login</a><a href="/register">Register</a><a href="/admin/login">Admin</a><a href="/supervisor/login">Supervisor</a>
+    <% } %>
+  </nav>
+</header>
+<main class="container">
+<% if (flash) { %><div class="alert <%= flash.type %>"><%= flash.message %></div><% } %>

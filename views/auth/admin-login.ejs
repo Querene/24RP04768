@@ -1,0 +1,8 @@
+<%- include('../partials/header', {title:'Admin Login'}) %>
+<section class="form-card narrow"><h1>Administrator Login</h1>
+<form method="POST" action="/admin/login">
+<label>Email Address<input type="email" name="email" required></label>
+<label>Password<input type="password" name="password" required></label>
+<button class="btn full" type="submit">Login as Administrator</button>
+</form><p>First time? <a href="/admin/setup">Create the first administrator account</a></p></section>
+<%- include('../partials/footer') %>

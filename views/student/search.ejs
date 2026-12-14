@@ -1,0 +1,6 @@
+<%- include('../partials/header', {title:'Search Projects'}) %>
+<h1>Search Projects</h1>
+<form method="GET" action="/student/projects/search" class="search-form"><input name="search" value="<%= search %>" placeholder="Search project title or abstract"><button class="btn">Search</button></form>
+<% if (search && !projects.length) { %><p>No matching projects found.</p><% } %>
+<div class="grid two"><% projects.forEach(p => { %><article class="card"><h3><%= p.project_name %></h3><p><%= p.project_abstract || 'No abstract provided.' %></p><p class="small">Submitted by <%= p.first_name %> <%= p.last_name %> · <%= p.status %></p></article><% }) %></div>
+<%- include('../partials/footer') %>

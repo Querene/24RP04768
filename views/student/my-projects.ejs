@@ -1,0 +1,7 @@
+<%- include('../partials/header', {title:'My Projects'}) %>
+<div class="page-heading"><div><h1>My Projects</h1><p class="muted">View submitted proposals and approval status.</p></div><a class="btn" href="/student/projects/submit">Submit New Project</a></div>
+<% if (!projects.length) { %><div class="empty"><h2>No Projects Yet</h2><p>You have not submitted any project proposals.</p><a class="btn" href="/student/projects/submit">Submit Your First Project</a></div><% } else { %>
+<div class="table-wrap"><table><thead><tr><th>Project</th><th>Status</th><th>Supervisor</th><th>Submitted</th><th>Action</th></tr></thead><tbody>
+<% projects.forEach(p => { %><tr><td><strong><%= p.project_name %></strong><p class="small"><%= (p.project_abstract || '').slice(0,120) %></p></td><td><span class="status <%= p.status.toLowerCase() %>"><%= p.status %></span></td><td><%= p.supervisor_first ? p.supervisor_first + ' ' + p.supervisor_last : 'Not assigned' %></td><td><%= new Date(p.created_at).toLocaleDateString() %></td><td><a href="/student/projects/<%= p.project_id %>/files">Supervisor & Files</a> · <% if (p.status === 'Pending') { %><a href="/student/projects/<%= p.project_id %>/edit">Edit</a><% } else { %>—<% } %></td></tr><% }) %>
+</tbody></table></div><% } %>
+<%- include('../partials/footer') %>

@@ -1,0 +1,14 @@
+<%- include('../partials/header', {title:'Student Dashboard'}) %>
+<h1>Welcome, <%= currentUser.name %></h1><p class="muted">Your Final Year Project workspace.</p>
+<div class="grid three">
+<div class="stat"><span>Total Projects</span><strong><%= total %></strong></div>
+<div class="stat"><span>Pending Approval</span><strong><%= pending %></strong></div>
+<div class="stat"><span>Account</span><strong>Student</strong></div>
+</div>
+<div class="grid three">
+<a class="card link-card" href="/student/projects/submit"><h3>Submit Project</h3><p>Create a new project proposal.</p></a>
+<a class="card link-card" href="/student/projects/my-projects"><h3>My Projects</h3><p>View proposal status and edit pending work.</p></a>
+<a class="card link-card" href="/student/projects/search"><h3>Search Projects</h3><p>Explore existing projects.</p></a>
+<a class="card link-card" href="/student/projects/my-projects"><h3>Supervisor & Files</h3><p>Open your project to see your assigned supervisor, documents and feedback.</p></a>
+</div>
+<%- include('../partials/footer') %>
